@@ -21,219 +21,438 @@ st.set_page_config(
 )
 st.markdown("""
 <style>
+html, body, [data-testid="stAppViewContainer"] {
     background:
-        radial-gradient(
-            circle at 10% 0%,
-            rgba(99,102,241,0.16),
-            transparent 28%
-        ),
-        radial-gradient(
-            circle at 90% 5%,
-            rgba(139,92,246,0.13),
-            transparent 25%
-        ),
-        #080c14;
+        radial-gradient(circle at 12% 0%, rgba(99,102,241,.15), transparent 28%),
+        radial-gradient(circle at 88% 8%, rgba(168,85,247,.12), transparent 26%),
+        #070b13 !important;
     color: #f8fafc;
 }
 
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
 .block-container {
-    max-width: 1250px;
-    padding: 28px 30px 60px 30px;
+    max-width: 1280px;
+    padding: 28px 30px 70px;
 }
 
 .hero {
     position: relative;
     overflow: hidden;
-
-    padding: 42px 46px;
-
-    border-radius: 28px;
-
+    padding: 40px 42px;
+    border-radius: 24px;
     background:
-        linear-gradient(
-            135deg,
-            #111827 0%,
-            #1e1b4b 50%,
-            #4c1d95 100%
-        );
-
-    border: 1px solid rgba(255,255,255,0.10);
-
-    box-shadow:
-        0 25px 70px rgba(0,0,0,0.35);
-
-    margin-bottom: 34px;
+        radial-gradient(circle at 52% -20%, rgba(139,92,246,.40), transparent 30%),
+        radial-gradient(circle at 92% 30%, rgba(99,102,241,.30), transparent 28%),
+        linear-gradient(135deg, #0d1424 0%, #11153a 48%, #341275 100%);
+    border: 1px solid rgba(129,140,248,.42);
+    box-shadow: 0 24px 70px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.05);
+    margin-bottom: 38px;
 }
 
-.hero:after {
+.hero:before {
     content: "";
-
     position: absolute;
-
-    width: 260px;
-    height: 260px;
-
-    right: -90px;
-    top: -100px;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(129,140,248,0.30),
-            transparent 65%
-        );
-
+    width: 340px;
+    height: 340px;
+    left: 40%;
+    top: -270px;
+    background: radial-gradient(circle, rgba(139,92,246,.48), transparent 68%);
     pointer-events: none;
 }
 
-.hero-title {
+.hero:after {
+    content: "✦    ·        ✦";
+    position: absolute;
+    right: 30px;
+    top: 22px;
+    color: rgba(196,181,253,.35);
+    font-size: 24px;
+    letter-spacing: 24px;
+    pointer-events: none;
+}
+
+.hero-inner {
     position: relative;
     z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 34px;
+}
 
+.hero-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(99,102,241,.11);
+    border: 1px solid rgba(129,140,248,.18);
+    color: #dbeafe;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    margin-bottom: 15px;
+}
+
+.hero-title {
     color: #ffffff;
-
-    font-size: 46px;
-
-    font-weight: 850;
-
-    letter-spacing: -1.5px;
-
+    font-size: clamp(44px, 4.6vw, 62px);
+    font-weight: 900;
+    letter-spacing: -2.4px;
+    line-height: 1.05;
     margin: 0;
 }
 
-.hero-subtitle {
-    position: relative;
-    z-index: 2;
-
-    color: #c7d2fe;
-
-    font-size: 17px;
-
-    line-height: 1.65;
-
-    max-width: 820px;
-
-    margin-top: 10px;
+.hero-title .accent {
+    background: linear-gradient(90deg, #a78bfa, #c084fc, #60a5fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
+
+.hero-subtitle {
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 760px;
+    margin-top: 14px;
+}
+
+.hero-subtitle b {
+    color: #f8fafc;
+}
+
+.hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.hero-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 150px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    background: rgba(15,23,42,.48);
+    border: 1px solid rgba(148,163,184,.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.hero-chip-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(99,102,241,.18);
+    font-size: 14px;
+}
+
+.hero-chip-title {
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.hero-chip-text {
+    color: #94a3b8;
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.hero-panel {
+    flex: 0 0 430px;
+    padding: 22px;
+    border-radius: 19px;
+    background: linear-gradient(145deg, rgba(30,27,75,.76), rgba(15,23,42,.64));
+    border: 1px solid rgba(196,181,253,.20);
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 18px 45px rgba(0,0,0,.20);
+}
+
+.hero-panel-label {
+    color: #c4b5fd;
+    font-size: 11px;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    margin-bottom: 7px;
+}
+
+.hero-panel-title {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 850;
+    margin-bottom: 17px;
+}
+
+.pipeline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pipeline-step {
+    flex: 1;
+    text-align: center;
+}
+
+.pipeline-icon {
+    width: 43px;
+    height: 43px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15,23,42,.76);
+    border: 1px solid rgba(129,140,248,.75);
+    box-shadow: 0 0 20px rgba(99,102,241,.14);
+    font-size: 18px;
+}
+
+.pipeline-step:nth-child(2) .pipeline-icon {
+    border-color: rgba(96,165,250,.75);
+}
+
+.pipeline-step:nth-child(3) .pipeline-icon {
+    border-color: rgba(236,72,153,.75);
+}
+
+.pipeline-name {
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.pipeline-sub {
+    color: #64748b;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.pipeline-line {
+    height: 1px;
+    flex: .55;
+    background: repeating-linear-gradient(90deg, #64748b 0 4px, transparent 4px 8px);
+    margin-top: -31px;
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 19px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(148,163,184,.15);
+}
+
+.hero-stat {
+    text-align: center;
+}
+
+.hero-stat-value {
+    color: #c4b5fd;
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.hero-stat-label {
+    color: #64748b;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
 .section-title {
     color: #f8fafc;
-
-    font-size: 26px;
-
-    font-weight: 750;
-
-    margin-top: 32px;
-
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+    margin-top: 30px;
     margin-bottom: 18px;
 }
+
 .info-card {
-    min-height: 175px;
-
-    padding: 25px;
-
+    position: relative;
+    overflow: hidden;
+    min-height: 132px;
+    padding: 24px 22px;
+    display: grid;
+    grid-template-columns: 42px 58px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 14px;
+    align-items: center;
     background:
-        linear-gradient(
-            145deg,
-            #111827,
-            #151b2b
-        );
+        radial-gradient(circle at 100% 0%, rgba(99,102,241,.10), transparent 38%),
+        linear-gradient(145deg, #0e1628 0%, #0b1220 100%);
+    border: 1px solid #263452;
+    border-radius: 19px;
+    box-shadow: 0 14px 34px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.025);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
 
-    border: 1px solid #263044;
-
-    border-radius: 20px;
-
-    box-shadow:
-        0 10px 30px rgba(0,0,0,0.22);
-
-    transition: all .2s ease;
+.info-card:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #8b5cf6, #3b82f6);
 }
 
 .info-card:hover {
     transform: translateY(-4px);
-
-    border-color: #6366f1;
-
-    box-shadow:
-        0 16px 38px rgba(79,70,229,0.18);
+    border-color: #5b67b8;
+    box-shadow: 0 20px 42px rgba(79,70,229,.18);
 }
 
 .info-icon {
-    font-size: 30px;
-    margin-bottom: 10px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, rgba(99,102,241,.14), rgba(30,41,59,.65));
+    border: 1px solid rgba(129,140,248,.18);
+    font-size: 23px;
+    margin: 0;
 }
 
 .info-title {
+    grid-column: 3;
+    grid-row: 1;
     color: #ffffff;
+    font-size: 17px;
+    font-weight: 850;
+    line-height: 1.2;
+    align-self: end;
+}
 
-    font-size: 18px;
-
-    font-weight: 750;
+.info-number {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 900;
+    box-shadow: 0 7px 18px rgba(99,102,241,.25);
 }
 
 .info-text {
+    grid-column: 3;
+    grid-row: 2;
     color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.65;
+    margin-top: 7px;
+    align-self: start;
+}
 
+.c1 .info-card {}
+.upload-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 17px;
+    margin: 0 0 10px;
+    border-radius: 15px;
+    background: rgba(15,23,42,.42);
+    border: 1px solid rgba(99,102,241,.15);
+}
+
+.upload-intro-title {
+    color: #f8fafc;
     font-size: 14px;
+    font-weight: 850;
+}
 
-    line-height: 1.6;
+.upload-intro-text {
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 3px;
+}
 
-    margin-top: 8px;
+.upload-pill {
+    white-space: nowrap;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: rgba(99,102,241,.10);
+    border: 1px solid rgba(129,140,248,.18);
+    color: #c4b5fd;
+    font-size: 10px;
+    font-weight: 800;
 }
 
 [data-testid="stFileUploader"] {
+    background: radial-gradient(circle at 15% 50%, rgba(99,102,241,.08), transparent 28%), #0b1220 !important;
+    border: 2px dashed #7c3aed !important;
+    border-radius: 21px !important;
+    padding: 25px !important;
+    min-height: 112px !important;
+    box-shadow: 0 18px 42px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.03);
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+[data-testid="stFileUploader"]:hover {
+    border-color: #c084fc !important;
+    box-shadow: 0 18px 45px rgba(124,58,237,.17) !important;
+}
+
+[data-testid="stFileUploader"] button {
+    border-radius: 11px !important;
+    border: 1px solid #475569 !important;
     background: #111827 !important;
-
-    border: 2px dashed #4f46e5 !important;
-
-    border-radius: 20px !important;
-
-    padding: 14px !important;
-
-    box-shadow:
-        0 10px 30px rgba(0,0,0,0.20);
+    color: #f8fafc !important;
+    font-weight: 800 !important;
 }
 
 .stButton > button {
     width: 100%;
-
     min-height: 52px;
-
     border: none !important;
-
     border-radius: 14px !important;
-
-    background:
-        linear-gradient(
-            135deg,
-            #6366f1,
-            #8b5cf6
-        ) !important;
-
+    background: linear-gradient(135deg, #4f46e5, #8b5cf6) !important;
     color: #ffffff !important;
-
-    font-size: 16px !important;
-
-    font-weight: 750 !important;
-
-    box-shadow:
-        0 10px 28px rgba(99,102,241,0.25);
-
-    transition: all .2s ease;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 10px 28px rgba(99,102,241,.25);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .stButton > button:hover {
     transform: translateY(-2px);
-
-    box-shadow:
-        0 15px 35px rgba(99,102,241,0.38);
+    box-shadow: 0 15px 35px rgba(99,102,241,.38);
 }
 
 [data-testid="stExpander"] {
-    background: #111827 !important;
-
+    background: #0d1422 !important;
     border: 1px solid #263044 !important;
-
-    border-radius: 18px !important;
+    border-radius: 17px !important;
 }
 
 [data-testid="stExpander"] summary {
@@ -241,12 +460,9 @@ st.markdown("""
 }
 
 textarea {
-    background: #0f172a !important;
-
+    background: #0b1220 !important;
     color: #e2e8f0 !important;
-
     border: 1px solid #334155 !important;
-
     border-radius: 12px !important;
 }
 
@@ -255,18 +471,10 @@ textarea {
 }
 
 [data-testid="stMetric"] {
-    background:
-        linear-gradient(
-            145deg,
-            #111827,
-            #151b2b
-        ) !important;
-
+    background: linear-gradient(145deg,#101827,#0d1422) !important;
     border: 1px solid #263044 !important;
-
-    border-radius: 18px !important;
-
-    padding: 20px !important;
+    border-radius: 17px !important;
+    padding: 18px !important;
 }
 
 [data-testid="stMetricLabel"] {
@@ -277,18 +485,30 @@ textarea {
     color: #ffffff !important;
 }
 
-.footer {
-    text-align: center;
+.summary-grid > div {
+    transition: transform .18s ease, box-shadow .18s ease;
+}
 
-    color: #64748b;
+.summary-grid > div:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.22);
+}
 
-    font-size: 13px;
+.source-card {
+    transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
 
-    margin-top: 55px;
+.source-card:hover {
+    transform: translateY(-2px);
+    border-color: #818cf8 !important;
+    background: linear-gradient(135deg,#151d31,#111827) !important;
+    box-shadow: 0 8px 22px rgba(99,102,241,.16);
+}
 
-    padding-top: 25px;
-
-    border-top: 1px solid #1e293b;
+.results-divider {
+    height: 1px;
+    margin: 28px 0;
+    background: linear-gradient(90deg, transparent, #334155, transparent);
 }
 
 #MainMenu {
@@ -299,50 +519,135 @@ footer {
     visibility: hidden;
 }
 
-header {
-    background: transparent !important;
+@media (max-width: 900px) {
+    .hero-inner {
+        display: block;
+    }
+
+    .hero-panel {
+        margin-top: 24px;
+        width: 100%;
+        box-sizing: border-box;
+    }
 }
 
-@media (max-width: 768px) {
-
+@media (max-width: 700px) {
     .block-container {
-        padding: 20px 15px 40px 15px;
+        padding: 20px 16px 50px;
     }
 
     .hero {
-        padding: 30px 25px;
+        padding: 28px 22px;
     }
 
     .hero-title {
-        font-size: 34px;
+        font-size: 38px;
     }
 
-    .hero-subtitle {
-        font-size: 15px;
+    .hero-chips {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .upload-intro {
+        display: block;
+    }
+
+    .upload-pill {
+        display: inline-block;
+        margin-top: 10px;
     }
 }
-
 </style>
 """, unsafe_allow_html=True)
 
 st.html("""
 <div class="hero">
+    <div class="hero-inner">
 
-    <div class="hero-title">
-        🔎 AI Fact Checker
+        <div class="hero-copy">
+            <div class="hero-badge">✦ AI-POWERED &nbsp;•&nbsp; LIVE WEB EVIDENCE</div>
+
+            <div class="hero-title">
+                AI Fact <span class="accent">Checker</span>
+            </div>
+
+            <div class="hero-subtitle">
+                Upload a PDF and instantly verify factual claims using live web evidence.
+                Discover which claims are <b>verified</b>, <b>outdated</b>, or <b>false</b>.
+            </div>
+
+            <div class="hero-chips">
+                <div class="hero-chip">
+                    <div class="hero-chip-icon">🌐</div>
+                    <div>
+                        <div class="hero-chip-title">Live Web Search</div>
+                        <div class="hero-chip-text">Real-time sources</div>
+                    </div>
+                </div>
+                <div class="hero-chip">
+                    <div class="hero-chip-icon">✦</div>
+                    <div>
+                        <div class="hero-chip-title">AI Verification</div>
+                        <div class="hero-chip-text">Gemini-powered</div>
+                    </div>
+                </div>
+                <div class="hero-chip">
+                    <div class="hero-chip-icon">◆</div>
+                    <div>
+                        <div class="hero-chip-title">Clear Verdicts</div>
+                        <div class="hero-chip-text">Easy to understand</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-panel">
+            <div class="hero-panel-label">Verification Pipeline</div>
+            <div class="hero-panel-title">Evidence → AI Verdict</div>
+
+            <div class="pipeline">
+                <div class="pipeline-step">
+                    <div class="pipeline-icon">📄</div>
+                    <div class="pipeline-name">Upload PDF</div>
+                    <div class="pipeline-sub">Extract claims</div>
+                </div>
+                <div class="pipeline-line"></div>
+                <div class="pipeline-step">
+                    <div class="pipeline-icon">🌐</div>
+                    <div class="pipeline-name">Search Web</div>
+                    <div class="pipeline-sub">Find evidence</div>
+                </div>
+                <div class="pipeline-line"></div>
+                <div class="pipeline-step">
+                    <div class="pipeline-icon">🧠</div>
+                    <div class="pipeline-name">AI Verdict</div>
+                    <div class="pipeline-sub">Get result</div>
+                </div>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">Live</div>
+                    <div class="hero-stat-label">Web Evidence</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">AI</div>
+                    <div class="hero-stat-label">Verification</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">3</div>
+                    <div class="hero-stat-label">Verdict Types</div>
+                </div>
+            </div>
+        </div>
+
     </div>
-
-    <div class="hero-subtitle">
-        Automated fact verification powered by live web evidence.
-        Upload a PDF and discover which claims are
-        <b>verified, inaccurate/outdated, or false.</b>
-    </div>
-
 </div>
 """)
 
 st.markdown(
-    '<div class="section-title">How it works</div>',
+    '<div class="section-title">✦ How it works</div>',
     unsafe_allow_html=True
 )
 
@@ -352,18 +657,13 @@ with c1:
 
     st.html("""
     <div class="info-card">
-
+        <div class="info-number">01</div>
         <div class="info-icon">📄</div>
-
-        <div class="info-title">
-            1. Upload PDF
-        </div>
-
+        <div class="info-title">Upload PDF</div>
         <div class="info-text">
             Upload a document containing factual claims,
             statistics, dates, numbers or statements.
         </div>
-
     </div>
     """)
 
@@ -371,18 +671,13 @@ with c2:
 
     st.html("""
     <div class="info-card">
-
+        <div class="info-number">02</div>
         <div class="info-icon">🌐</div>
-
-        <div class="info-title">
-            2. Search Live Web
-        </div>
-
+        <div class="info-title">Search Live Web</div>
         <div class="info-text">
             Relevant live web sources are searched
             to find supporting or contradicting evidence.
         </div>
-
     </div>
     """)
 
@@ -390,18 +685,13 @@ with c3:
 
     st.html("""
     <div class="info-card">
-
+        <div class="info-number">03</div>
         <div class="info-icon">🧠</div>
-
-        <div class="info-title">
-            3. Get AI Verdict
-        </div>
-
+        <div class="info-title">Get AI Verdict</div>
         <div class="info-text">
             Gemini compares the evidence and gives
             a clear fact-checking verdict for each claim.
         </div>
-
     </div>
     """)
 
@@ -409,6 +699,16 @@ st.markdown(
     '<div class="section-title">📤 Upload your document</div>',
     unsafe_allow_html=True
 )
+
+st.html("""
+<div class="upload-intro">
+    <div>
+        <div class="upload-intro-title">📄 Drop your PDF here</div>
+        <div class="upload-intro-text">or click to browse files · factual claims will be extracted automatically</div>
+    </div>
+    <div class="upload-pill">PDF ONLY &nbsp;•&nbsp; UP TO 200 MB</div>
+</div>
+""")
 
 uploaded_file = st.file_uploader(
     "Choose a PDF file",
@@ -1103,21 +1403,57 @@ def render_result_card(
 
             sources_html += f"""
             <a
+                class="source-card"
                 href="{url}"
                 target="_blank"
                 style="
-                    display:block;
-                    color:#93c5fd;
-                    text-decoration:none;
-                    padding:10px 12px;
-                    margin-top:8px;
-                    background:#0f172a;
+                    display:flex;
+                    align-items:center;
+                    justify-content:space-between;
+                    gap:14px;
+                    padding:14px 16px;
+                    margin-top:10px;
+                    background:linear-gradient(135deg,#111827,#0f172a);
                     border:1px solid #263044;
-                    border-radius:10px;
+                    border-radius:12px;
+                    color:#e2e8f0;
+                    text-decoration:none;
                     font-size:13px;
+                    transition:all .2s ease;
                 "
             >
-                🔗 {title}
+                <span style="
+                    display:flex;
+                    align-items:center;
+                    gap:10px;
+                    min-width:0;
+                ">
+                    <span style="
+                        width:30px;
+                        height:30px;
+                        min-width:30px;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        border-radius:8px;
+                        background:rgba(99,102,241,.14);
+                        color:#a5b4fc;
+                        font-size:14px;
+                    ">🔗</span>
+                    <span style="
+                        overflow:hidden;
+                        text-overflow:ellipsis;
+                        white-space:nowrap;
+                        color:#cbd5e1;
+                    ">{title}</span>
+                </span>
+
+                <span style="
+                    color:#818cf8;
+                    font-size:12px;
+                    font-weight:700;
+                    white-space:nowrap;
+                ">Open source ↗</span>
             </a>
             """
 
@@ -1458,13 +1794,13 @@ if uploaded_file is not None:
                     gap:13px;
                     align-items:flex-start;
 
-                    padding:14px 16px;
+                    padding:15px 17px;
 
-                    margin-bottom:9px;
+                    margin-bottom:10px;
 
-                    border-radius:12px;
+                    border-radius:14px;
 
-                    background:#0f172a;
+                    background:linear-gradient(145deg,#111827,#0f172a);
 
                     border:1px solid #263044;
                 ">
@@ -1557,11 +1893,6 @@ if uploaded_file is not None:
             unsafe_allow_html=True
         )
 
-        st.info(
-            "Running one Gemini verification request "
-            "for all extracted claims."
-        )
-
         with st.spinner(
             "Comparing claims with web evidence..."
         ):
@@ -1602,6 +1933,8 @@ if uploaded_file is not None:
                 )
 
             st.stop()
+
+        st.html('<div class="results-divider"></div>')
 
         st.markdown(
             '<div class="section-title">'
@@ -1683,7 +2016,7 @@ if uploaded_file is not None:
 
         summary_html = f"""
 
-        <div style="
+        <div class="summary-grid" style="
             display:grid;
             grid-template-columns:
                 repeat(3, 1fr);
@@ -1863,15 +2196,3 @@ if uploaded_file is not None:
                 f"{len(results)} results returned "
                 f"for {len(claims)} claims."
             )
-
-st.html("""
-<div class="footer">
-
-    🔎 AI Fact Checker
-    &nbsp; • &nbsp;
-    Live Web Evidence
-    &nbsp; • &nbsp;
-    AI-Powered Verification
-
-</div>
-""")
