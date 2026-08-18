@@ -8,7 +8,7 @@ An AI-powered PDF fact-checking application that extracts factual claims from do
 - Gemini-powered claim verification
 - Classify claims as:
   1. Verified
-  2.Inaccurate / Outdated
+  2. Inaccurate / Outdated
   3. False
 - Display supporting web sources
 - Show verification summary
