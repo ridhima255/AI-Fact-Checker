@@ -11,7 +11,7 @@ from ddgs import DDGS
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-MODEL = "gemini-3.1-flash-lite"  # Final verification model
+MODEL = "gemini-3.1-flash-lite"
 
 st.set_page_config(
     page_title="AI Fact Checker",
@@ -21,7 +21,6 @@ st.set_page_config(
 )
 st.markdown("""
 <style>
-    .stApp {
     background:
         radial-gradient(
             circle at 10% 0%,
@@ -35,11 +34,118 @@ st.markdown("""
         ),
         #080c14;
     color: #f8fafc;
-    }
+}
 
 .block-container {
     max-width: 1250px;
     padding: 28px 30px 60px 30px;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    padding: 42px 46px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #111827 0%,
+            #1e1b4b 50%,
+            #4c1d95 100%
+        );
+
+    border: 1px solid rgba(255,255,255,0.10);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.35);
+
+    margin-bottom: 34px;
+}
+
+.hero:after {
+    content: "";
+
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    right: -90px;
+    top: -100px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(129,140,248,0.30),
+            transparent 65%
+        );
+
+    pointer-events: none;
+}
+
+.hero-title {
+    position: relative;
+    z-index: 2;
+
+    color: #ffffff;
+
+    font-size: 46px;
+
+    font-weight: 850;
+
+    letter-spacing: -1.5px;
+
+    margin: 0;
+}
+
+.hero-subtitle {
+    position: relative;
+    z-index: 2;
+
+    color: #c7d2fe;
+
+    font-size: 17px;
+
+    line-height: 1.65;
+
+    max-width: 820px;
+
+    margin-top: 10px;
+}
+.section-title {
+    color: #f8fafc;
+
+    font-size: 26px;
+
+    font-weight: 750;
+
+    margin-top: 32px;
+
+    margin-bottom: 18px;
+}
+.info-card {
+    min-height: 175px;
+
+    padding: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #111827,
+            #151b2b
+        );
+
+    border: 1px solid #263044;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.22);
+
+    transition: all .2s ease;
 }
 
 .info-card:hover {
@@ -49,6 +155,29 @@ st.markdown("""
 
     box-shadow:
         0 16px 38px rgba(79,70,229,0.18);
+}
+
+.info-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.info-title {
+    color: #ffffff;
+
+    font-size: 18px;
+
+    font-weight: 750;
+}
+
+.info-text {
+    color: #94a3b8;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin-top: 8px;
 }
 
 [data-testid="stFileUploader"] {
@@ -148,6 +277,20 @@ textarea {
     color: #ffffff !important;
 }
 
+.footer {
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    margin-top: 55px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid #1e293b;
+}
+
 #MainMenu {
     visibility: hidden;
 }
@@ -166,12 +309,101 @@ header {
         padding: 20px 15px 40px 15px;
     }
 
+    .hero {
+        padding: 30px 25px;
+    }
+
+    .hero-title {
+        font-size: 34px;
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+    }
 }
 
 </style>
 """, unsafe_allow_html=True)
 
-# HERO
+st.html("""
+<div class="hero">
+
+    <div class="hero-title">
+        🔎 AI Fact Checker
+    </div>
+
+    <div class="hero-subtitle">
+        Automated fact verification powered by live web evidence.
+        Upload a PDF and discover which claims are
+        <b>verified, inaccurate/outdated, or false.</b>
+    </div>
+
+</div>
+""")
+
+st.markdown(
+    '<div class="section-title">How it works</div>',
+    unsafe_allow_html=True
+)
+
+c1, c2, c3 = st.columns(3)
+
+with c1:
+
+    st.html("""
+    <div class="info-card">
+
+        <div class="info-icon">📄</div>
+
+        <div class="info-title">
+            1. Upload PDF
+        </div>
+
+        <div class="info-text">
+            Upload a document containing factual claims,
+            statistics, dates, numbers or statements.
+        </div>
+
+    </div>
+    """)
+
+with c2:
+
+    st.html("""
+    <div class="info-card">
+
+        <div class="info-icon">🌐</div>
+
+        <div class="info-title">
+            2. Search Live Web
+        </div>
+
+        <div class="info-text">
+            Relevant live web sources are searched
+            to find supporting or contradicting evidence.
+        </div>
+
+    </div>
+    """)
+
+with c3:
+
+    st.html("""
+    <div class="info-card">
+
+        <div class="info-icon">🧠</div>
+
+        <div class="info-title">
+            3. Get AI Verdict
+        </div>
+
+        <div class="info-text">
+            Gemini compares the evidence and gives
+            a clear fact-checking verdict for each claim.
+        </div>
+
+    </div>
+    """)
 
 st.markdown(
     '<div class="section-title">📤 Upload your document</div>',
@@ -183,8 +415,6 @@ uploaded_file = st.file_uploader(
     type=["pdf"],
     label_visibility="collapsed"
 )
-
-# API KEY
 
 def get_api_key():
 
@@ -200,8 +430,6 @@ def get_api_key():
 
     return os.getenv("GEMINI_API_KEY")
 
-# GEMINI CLIENT
-
 def create_client(api_key):
 
     return genai.Client(
@@ -210,8 +438,6 @@ def create_client(api_key):
             timeout=60000
         )
     )
-
-# PDF EXTRACTION
 
 def extract_pdf_text(file_bytes):
 
@@ -234,8 +460,6 @@ def extract_pdf_text(file_bytes):
 
     return "\n".join(pages)
 
-# CLAIM EXTRACTION
-
 def extract_claims(pdf_text):
 
     claims = []
@@ -249,8 +473,6 @@ def extract_claims(pdf_text):
         "\r",
         "\n"
     )
-
-    # NUMBERED CLAIMS
 
     numbered_pattern = re.compile(
         r"(?:^|\n)\s*"
@@ -276,8 +498,6 @@ def extract_claims(pdf_text):
         if len(claim) >= 15:
 
             claims.append(claim)
-
-    # FALLBACK
 
     if not claims:
 
@@ -341,8 +561,6 @@ def extract_claims(pdf_text):
 
                 claims.append(sentence)
 
-    # REMOVE DUPLICATES
-
     final_claims = []
 
     seen = set()
@@ -369,8 +587,6 @@ def extract_claims(pdf_text):
             final_claims.append(claim)
 
     return final_claims
-
-# SEARCH QUERY
 
 def build_search_query(claim):
 
@@ -466,8 +682,6 @@ def build_search_query(claim):
         f'reliable evidence'
     )
 
-# WEB SEARCH
-
 def search_claim(claim):
 
     query = build_search_query(claim)
@@ -526,8 +740,6 @@ def search_claim(claim):
         "sources": sources
     }
 
-# PARALLEL SEARCH
-
 def search_all_claims(claims):
 
     evidence = [
@@ -582,8 +794,6 @@ def search_all_claims(claims):
                 }
 
     return evidence
-
-# GEMINI VERIFICATION
 
 def verify_claims(
     client,
@@ -789,8 +999,6 @@ CLAIMS AND EVIDENCE:
             "error": str(e)
         }
 
-# STATUS
-
 def normalize_status(status):
 
     if not status:
@@ -822,15 +1030,12 @@ def normalize_status(status):
             "#450a0a"
         )
 
-    # The UI intentionally exposes only the three assessment outcomes.
     return (
         "🟢",
         "VERIFIED",
         "#22c55e",
         "#052e16"
     )
-
-# RESULT CARD
 
 def render_result_card(
     result,
@@ -1117,13 +1322,9 @@ def render_result_card(
 
     st.html(card_html)
 
-# MAIN
-
 if uploaded_file is not None:
 
     pdf_bytes = uploaded_file.read()
-
-    # EXTRACT PDF
 
     pdf_text = extract_pdf_text(
         pdf_bytes
@@ -1151,8 +1352,6 @@ if uploaded_file is not None:
     </div>
     """)
 
-    # PDF TEXT
-
     with st.expander(
         "📄 View Extracted PDF Text"
     ):
@@ -1164,14 +1363,10 @@ if uploaded_file is not None:
             label_visibility="collapsed"
         )
 
-    # START BUTTON
-
     if st.button(
         "🔎 Extract & Verify Claims",
         type="primary"
     ):
-
-        # API KEY
 
         api_key = get_api_key()
 
@@ -1182,8 +1377,6 @@ if uploaded_file is not None:
             )
 
             st.stop()
-
-        # CLIENT
 
         try:
 
@@ -1198,8 +1391,6 @@ if uploaded_file is not None:
             )
 
             st.stop()
-
-        # CLAIM EXTRACTION
 
         st.markdown(
             '<div class="section-title">'
@@ -1243,8 +1434,6 @@ if uploaded_file is not None:
             ✓ Found {len(claims)} factual claims
         </div>
         """)
-
-        # CLAIM LIST
 
         with st.expander(
             "📌 View Identified Claims",
@@ -1320,8 +1509,6 @@ if uploaded_file is not None:
                 claims_html
             )
 
-        # LIVE SEARCH
-
         st.markdown(
             '<div class="section-title">'
             '🌐 Searching Live Web Evidence'
@@ -1363,13 +1550,16 @@ if uploaded_file is not None:
         </div>
         """)
 
-        # GEMINI
-
         st.markdown(
             '<div class="section-title">'
             '🧠 AI Verification'
             '</div>',
             unsafe_allow_html=True
+        )
+
+        st.info(
+            "Running one Gemini verification request "
+            "for all extracted claims."
         )
 
         with st.spinner(
@@ -1381,8 +1571,6 @@ if uploaded_file is not None:
                 claims,
                 evidence
             )
-
-        # ERROR
 
         if (
             isinstance(
@@ -1405,9 +1593,15 @@ if uploaded_file is not None:
                 error_text
             )
 
-            st.stop()
+            if "429" in error_text:
 
-        # RESULTS
+                st.warning(
+                    "Gemini API quota/rate limit "
+                    "was reached. No further verification "
+                    "request was made."
+                )
+
+            st.stop()
 
         st.markdown(
             '<div class="section-title">'
@@ -1421,8 +1615,6 @@ if uploaded_file is not None:
         inaccurate_count = 0
 
         false_count = 0
-
-        # RESULT CARDS
 
         for result in results:
 
@@ -1481,8 +1673,6 @@ if uploaded_file is not None:
                 result,
                 matched_sources
             )
-
-        # SUMMARY
 
         st.markdown(
             '<div class="section-title">'
@@ -1639,3 +1829,49 @@ if uploaded_file is not None:
         st.html(
             summary_html
         )
+
+        if len(results) == len(claims):
+
+            st.html(f"""
+            <div style="
+                margin-top:22px;
+
+                padding:17px 20px;
+
+                border-radius:14px;
+
+                background:
+                    rgba(34,197,94,.10);
+
+                border:
+                    1px solid rgba(34,197,94,.20);
+
+                color:#86efac;
+
+                text-align:center;
+
+                font-weight:650;
+            ">
+                ✓ Fact-checking completed successfully
+                for all {len(claims)} claims.
+            </div>
+            """)
+
+        else:
+
+            st.warning(
+                f"{len(results)} results returned "
+                f"for {len(claims)} claims."
+            )
+
+st.html("""
+<div class="footer">
+
+    🔎 AI Fact Checker
+    &nbsp; • &nbsp;
+    Live Web Evidence
+    &nbsp; • &nbsp;
+    AI-Powered Verification
+
+</div>
+""")
